@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahamla — Pure Nature, Perfected</title>
+  <meta name="description" content="Premium Amla & Moringa superfoods cold-processed from certified organic farms. 50,000+ happy customers. Free shipping on orders over ₹499." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #0a1a0f;
+      color: #f0ede8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══════════════════════════════════════════════════════════
+       CSS VARIABLES
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --forest-deep:  #061209;
+      --forest-dark:  #0d2016;
+      --forest:       #1a3d2b;
+      --forest-mid:   #2d5a3d;
+      --sage:         #4a7c59;
+      --leaf:         #6aaa78;
+      --mint:         #9fd4a8;
+      --pale:         #d8edd9;
+
+      --amber-deep:   #8a5520;
+      --amber:        #bf7a33;
+      --gold:         #d4a43c;
+      --honey:        #e8c46a;
+      --cream-light:  #fdf9f4;
+      --cream:        #faf6ef;
+      --ivory:        #f2ebe0;
+
+      --text-light:   #f0ede8;
+      --text-mid:     rgba(240,237,232,.65);
+      --text-dim:     rgba(240,237,232,.38);
+
+      --glass-bg:     rgba(13,32,22,.72);
+      --glass-border: rgba(106,170,120,.18);
+      --glass-hover:  rgba(106,170,120,.28);
+
+      --r-sm: 10px;
+      --r:    16px;
+      --r-lg: 24px;
+      --r-xl: 36px;
+
+      --shadow-sm: 0 2px 12px rgba(0,0,0,.25);
+      --shadow:    0 8px 40px rgba(0,0,0,.4);
+      --shadow-lg: 0 24px 80px rgba(0,0,0,.55);
+      --glow-gold: 0 0 40px rgba(212,164,60,.18);
+      --glow-leaf: 0 0 40px rgba(106,170,120,.18);
+
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+
+      --nav-h: 72px;
+      --max-w: 1220px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SCROLLBAR
+    ═══════════════════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--forest-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 99px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════════════════════════ */
+    @keyframes fadeUp    { from { opacity:0; transform: translateY(28px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes slideDown { from { opacity:0; transform: translateY(-14px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes float     { 0%,100%{ transform: translateY(0) rotate(0deg); } 33%{ transform: translateY(-14px) rotate(1.5deg); } 66%{ transform: translateY(-6px) rotate(-1deg); } }
+    @keyframes floatSlow { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-20px); } }
+    @keyframes rotSlow   { from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+    @keyframes pulse     { 0%,100%{ opacity:1; transform: scale(1); } 50%{ opacity:.5; transform: scale(.92); } }
+    @keyframes shimmer   { 0%{ background-position: -600px 0; } 100%{ background-position: 600px 0; } }
+    @keyframes marquee   { 0%{ transform: translateX(0); } 100%{ transform: translateX(-50%); } }
+    @keyframes growW     { from{ width:0; } to{ width:100%; } }
+    @keyframes orbPulse  { 0%,100%{ transform:scale(1); opacity:.18; } 50%{ transform:scale(1.08); opacity:.28; } }
+    @keyframes leafDrift { 0%{ transform: translateY(0) rotate(0deg) translateX(0); opacity:0; }
+                           10%{ opacity:.6; }
+                           90%{ opacity:.3; }
+                           100%{ transform: translateY(-120vh) rotate(360deg) translateX(80px); opacity:0; } }
+    @keyframes countUp  { from{ opacity:0; transform: translateY(8px); } to{ opacity:1; transform: translateY(0); } }
+    @keyframes gradMove { 0%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } 100%{ background-position:0% 50%; } }
+
+    .fu  { animation: fadeUp .7s cubic-bezier(.22,.9,.42,1) both; }
+    .fi  { animation: fadeIn .5s ease both; }
+
+    /* ═══════════════════════════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════════════════════════ */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+    .section   { padding: 100px 0; }
+    .section-sm{ padding: 64px 0; }
+
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 16px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      border: 1px solid var(--glass-border);
+      background: rgba(106,170,120,.08);
+      color: var(--mint);
+      backdrop-filter: blur(8px);
+    }
+    .tag-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); animation: pulse 2s infinite; }
+
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(34px, 4.5vw, 56px); font-weight: 700;
+      line-height: 1.1; letter-spacing: -.5px;
+    }
+    .section-title .em { color: var(--honey); font-style: italic; }
+
+    .gold-line {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--honey));
+      border-radius: 2px; margin: 20px 0 28px;
+    }
+    .gold-line.center { margin: 20px auto 28px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 30px; border-radius: 12px; border: none;
+      font-size: 14.5px; font-weight: 600; letter-spacing: .2px;
+      transition: all .25s cubic-bezier(.22,.9,.42,1);
+      position: relative; overflow: hidden;
+    }
+    .btn::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), transparent);
+      opacity:0; transition: opacity .25s;
+    }
+    .btn:hover::after { opacity:1; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--amber) 0%, var(--gold) 60%, var(--honey) 100%);
+      color: #0d1a08; font-weight: 700;
+      box-shadow: 0 4px 24px rgba(212,164,60,.3);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(212,164,60,.45); }
+    .btn-gold:active { transform: translateY(0); }
+
+    .btn-glass {
+      background: rgba(255,255,255,.07); color: var(--text-light);
+      border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); border-color: rgba(255,255,255,.28); }
+
+    .btn-forest {
+      background: var(--forest-mid); color: var(--cream);
+      box-shadow: 0 4px 20px rgba(26,61,43,.35);
+    }
+    .btn-forest:hover { background: var(--sage); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,61,43,.5); }
+
+    .btn-lg { padding: 17px 40px; font-size: 15.5px; border-radius: 14px; }
+    .btn-sm { padding: 10px 20px; font-size: 13px; border-radius: 10px; }
+
+    .btn-icon { width: 42px; height: 42px; padding: 0; border-radius: 50%; }
+
+    /* ═══════════════════════════════════════════════════════════
+       ① NAVIGATION
+    ═══════════════════════════════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      transition: all .4s cubic-bezier(.22,.9,.42,1);
+    }
+    #nav.scrolled {
+      background: rgba(8,18,11,.88);
+      backdrop-filter: blur(20px) saturate(1.6);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 32px rgba(0,0,0,.4);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 28px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1; cursor: pointer;
+    }
+    .nav-logo .name {
+      font-family: var(--serif); font-size: 26px; font-weight: 800;
+      letter-spacing: 2px; color: var(--cream); transition: color .3s;
+    }
+    .nav-logo .tagline {
+      font-size: 8.5px; letter-spacing: 4px; color: var(--honey);
+      font-style: italic; font-weight: 400; margin-top: -3px;
+    }
+    .nav-links {
+      display: flex; gap: 32px; align-items: center;
+    }
+    .nav-links a {
+      font-size: 13.5px; font-weight: 500; color: var(--text-mid);
+      transition: color .2s; position: relative; padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-2px; left:0; width:0; height:1.5px;
+      background: var(--gold); border-radius: 2px; transition: width .25s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    .cart-btn {
+      position: relative; width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(106,170,120,.12); border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+      transition: all .2s; color: var(--cream);
+    }
+    .cart-btn:hover { background: rgba(106,170,120,.22); transform: translateY(-1px); }
+    .cart-badge {
+      position: absolute; top: -6px; right: -6px;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      font-size: 10px; font-weight: 700; color: #0d1a08;
+      display: flex; align-items: center; justify-content: center;
+      animation: popIn .3s ease;
+    }
+
+    /* Mobile menu */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 8px; cursor: pointer;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--cream);
+      border-radius: 2px; transition: all .3s;
+      display: block;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: rgba(8,18,11,.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 24px 28px; z-index: 999;
+      animation: slideDown .3s ease;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; padding: 14px 0; font-size: 17px; font-weight: 500;
+      color: var(--text-mid); border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--cream); }
+    .mobile-menu .mob-actions { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       ② HERO
+    ═══════════════════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh; position: relative; display: flex; align-items: center;
+      overflow: hidden; padding-top: var(--nav-h);
+    }
+
+    /* Layered background */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg .layer-base {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 15% 40%, #1a3d2b 0%, #0d2016 50%, #061209 100%);
+    }
+    .hero-bg .layer-accent {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 65% at 85% 20%, rgba(191,122,51,.18) 0%, transparent 60%),
+                  radial-gradient(ellipse 40% 50% at 10% 90%, rgba(45,90,61,.35) 0%, transparent 60%);
+    }
+    .hero-bg .layer-noise {
+      position: absolute; inset: 0; opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      animation: orbPulse var(--dur,8s) ease-in-out infinite var(--delay,0s);
+    }
+    .orb-1 {
+      width: 640px; height: 640px; top: -18%; right: -12%;
+      background: radial-gradient(circle, rgba(45,90,61,.22) 0%, transparent 70%);
+      --dur: 10s;
+    }
+    .orb-2 {
+      width: 420px; height: 420px; bottom: -10%; left: -8%;
+      background: radial-gradient(circle, rgba(191,122,51,.14) 0%, transparent 70%);
+      --dur: 12s; --delay: -4s;
+    }
+    .orb-3 {
+      width: 280px; height: 280px; top: 30%; right: 20%;
+      background: radial-gradient(circle, rgba(106,170,120,.12) 0%, transparent 70%);
+      --dur: 7s; --delay: -2s;
+    }
+
+    /* Botanical decorative rings */
+    .ring {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      border: 1px solid; animation: rotSlow var(--dur,60s) linear infinite;
+    }
+    .ring-1 {
+      width: 520px; height: 520px; top: -14%; right: -8%;
+      border-color: rgba(106,170,120,.08); --dur: 80s;
+    }
+    .ring-2 {
+      width: 340px; height: 340px; top: 5%; right: 5%;
+      border-color: rgba(212,164,60,.07); --dur: 55s;
+      animation-direction: reverse;
+    }
+    .ring-3 {
+      width: 180px; height: 180px; top: 20%; right: 18%;
+      border-color: rgba(106,170,120,.1); --dur: 35s;
+    }
+
+    /* Floating botanical particles */
+    .leaf-p {
+      position: absolute; pointer-events: none; user-select: none;
+      font-size: var(--sz, 20px); opacity: 0;
+      animation: leafDrift var(--dur, 14s) linear infinite var(--delay, 0s);
+      left: var(--x, 50%);
+    }
+
+    /* Grid lines overlay */
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none; opacity: .035;
+      background-image:
+        linear-gradient(rgba(106,170,120,1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(106,170,120,1) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2; width: 100%;
+    }
+    .hero-grid-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 18px; border-radius: 99px;
+      background: rgba(106,170,120,.1); border: 1px solid rgba(106,170,120,.22);
+      backdrop-filter: blur(12px); color: var(--mint);
+      font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+      margin-bottom: 28px; animation: fadeUp .7s .05s both;
+    }
+    .hero-eyebrow .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--leaf);
+      animation: pulse 1.8s infinite;
+    }
+
+    .hero-h1 {
+      font-family: var(--serif); font-size: clamp(44px,5.2vw,76px);
+      font-weight: 800; line-height: 1.05; letter-spacing: -1px;
+      color: var(--cream); margin-bottom: 22px;
+      animation: fadeUp .7s .12s both;
+    }
+    .hero-h1 .line-gold { color: var(--honey); font-style: italic; display: block; }
+    .hero-h1 .line-outline {
+      -webkit-text-stroke: 1.5px rgba(240,237,232,.35);
+      color: transparent; font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 16.5px; line-height: 1.8; color: var(--text-mid);
+      max-width: 480px; margin-bottom: 38px; font-weight: 300;
+      animation: fadeUp .7s .2s both;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp .7s .28s both; margin-bottom: 52px;
+    }
+
+    .hero-trust {
+      display: flex; gap: 36px; flex-wrap: wrap;
+      animation: fadeUp .7s .36s both;
+    }
+    .trust-item .val {
+      font-family: var(--serif); font-size: 28px; font-weight: 700;
+      color: var(--honey); display: block;
+    }
+    .trust-item .lbl {
+      font-size: 12px; color: var(--text-dim); margin-top: 2px; display: block;
+    }
+    .trust-divider {
+      width: 1px; background: rgba(255,255,255,.1); height: 40px; align-self: center;
+    }
+
+    /* Right column — product showcase */
+    .hero-showcase {
+      position: relative; animation: fadeIn 1s .3s both;
+    }
+    .showcase-card {
+      background: linear-gradient(135deg, rgba(13,32,22,.9) 0%, rgba(22,52,33,.8) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-xl); padding: 36px;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.06);
+      position: relative; overflow: hidden;
+    }
+    .showcase-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(106,170,120,.4), transparent);
+    }
+    .showcase-emoji {
+      font-size: 88px; display: block; text-align: center; margin-bottom: 20px;
+      animation: float 5s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(106,170,120,.3));
+    }
+    .showcase-name {
+      font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--cream);
+      text-align: center; margin-bottom: 6px;
+    }
+    .showcase-sub { font-size: 12px; color: var(--text-dim); text-align: center; letter-spacing: .5px; margin-bottom: 22px; }
+
+    .showcase-benefits {
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;
+    }
+    .benefit-row {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(106,170,120,.06); border: 1px solid rgba(106,170,120,.1);
+      border-radius: 10px; padding: 9px 13px; font-size: 13px; color: var(--text-mid);
+    }
+    .benefit-row .icon { font-size: 16px; flex-shrink: 0; }
+    .benefit-row .check { margin-left: auto; color: var(--leaf); font-size: 15px; }
+
+    .showcase-price-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 18px; border-top: 1px solid var(--glass-border);
+    }
+    .showcase-price {
+      font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--honey);
+    }
+    .showcase-price sup { font-size: 15px; vertical-align: top; margin-top: 7px; display: inline-block; }
+
+    /* Floating tags on showcase */
+    .float-tag {
+      position: absolute; background: rgba(13,32,22,.9); border: 1px solid var(--glass-border);
+      border-radius: 12px; padding: 9px 14px; backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .float-tag-1 { top: -18px; right: -18px; animation: floatSlow 5s ease-in-out infinite; }
+    .float-tag-2 { bottom: 28px; left: -22px; animation: floatSlow 6s ease-in-out infinite .5s; }
+    .float-tag .ft-label { font-size: 11px; color: var(--text-dim); display: block; }
+    .float-tag .ft-val   { font-size: 14px; font-weight: 700; color: var(--honey); }
+    .float-tag .stars    { color: var(--gold); font-size: 12px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       ③ MARQUEE STRIP
+    ═══════════════════════════════════════════════════════════ */
+    #strip {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, #0f2318 100%);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 18px 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0; width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 42px; font-size: 13px; font-weight: 500;
+      color: var(--text-dim); white-space: nowrap; border-right: 1px solid rgba(255,255,255,.06);
+    }
+    .marquee-item .mi-icon { font-size: 18px; }
+    .marquee-item strong { color: var(--mint); }
+
+    /* ═══════════════════════════════════════════════════════════
+       ④ PRODUCTS SECTION
+    ═══════════════════════════════════════════════════════════ */
+    #products {
+      background: linear-gradient(180deg, #061209 0%, #0a180f 50%, #061209 100%);
+    }
+    .products-header { text-align: center; margin-bottom: 62px; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, rgba(13,32,22,.85), rgba(18,42,28,.75));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-lg); overflow: hidden;
+      transition: all .35s cubic-bezier(.22,.9,.42,1);
+      position: relative; cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(106,170,120,.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5), var(--glow-leaf);
+    }
+    .product-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(106,170,120,.3), transparent);
+      opacity:0; transition: opacity .35s;
+    }
+    .product-card:hover::before { opacity:1; }
+
+    .pc-image {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: var(--gradient, linear-gradient(135deg, rgba(26,61,43,.5), rgba(45,90,61,.3)));
+    }
+    .pc-emoji {
+      font-size: 86px; transition: transform .4s ease;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.4));
+    }
+    .product-card:hover .pc-emoji { transform: scale(1.12) translateY(-4px); }
+
+    .pc-tag {
+      position: absolute; top: 14px; left: 14px;
+      padding: 4px 12px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: .5px;
+    }
+    .pc-tag.best  { background: linear-gradient(135deg, var(--amber), var(--gold)); color: #0d1a08; }
+    .pc-tag.new   { background: rgba(106,170,120,.2); color: var(--mint); border: 1px solid rgba(106,170,120,.3); }
+    .pc-tag.pop   { background: rgba(191,122,51,.2); color: var(--honey); border: 1px solid rgba(191,122,51,.3); }
+    .pc-tag.super { background: rgba(74,124,89,.2); color: var(--pale); border: 1px solid rgba(74,124,89,.3); }
+
+    .pc-body { padding: 22px 20px 20px; }
+    .pc-sub  { font-size: 11px; color: var(--text-dim); letter-spacing: .5px; margin-bottom: 6px; }
+    .pc-name { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--cream); margin-bottom: 10px; }
+    .pc-stars {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 16px;
+    }
+    .pc-stars .stars { color: var(--gold); font-size: 13px; letter-spacing: 1.5px; }
+    .pc-stars .count { font-size: 12px; color: var(--text-dim); }
+
+    .pc-sizes {
+      display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .size-btn {
+      padding: 5px 13px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1.5px solid rgba(106,170,120,.2); background: transparent;
+      color: var(--text-dim); transition: all .18s; cursor: pointer;
+    }
+    .size-btn.active, .size-btn:hover {
+      border-color: var(--sage); background: rgba(74,124,89,.15); color: var(--mint);
+    }
+
+    .pc-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 16px; border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .pc-price { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--honey); }
+    .pc-add {
+      padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #0d1a08; border: none; cursor: pointer;
+      transition: all .2s; box-shadow: 0 4px 16px rgba(212,164,60,.25);
+    }
+    .pc-add:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(212,164,60,.38); }
+
+    /* ═══════════════════════════════════════════════════════════
+       ⑤ WHY AHAMLA
+    ═══════════════════════════════════════════════════════════ */
+    #why {
+      background: linear-gradient(180deg, #061209 0%, #0d2016 100%);
+      position: relative; overflow: hidden;
+    }
+    #why::before {
+      content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:900px; height:900px; border-radius:50%; pointer-events:none;
+      background: radial-gradient(circle, rgba(45,90,61,.12) 0%, transparent 70%);
+    }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .why-left { position: relative; }
+    .why-image-stack {
+      position: relative; height: 500px;
+    }
+    .why-card-big {
+      position: absolute; top: 0; left: 0; right: 40px; bottom: 40px;
+      background: linear-gradient(145deg, rgba(13,32,22,.9), rgba(18,44,28,.85));
+      border: 1px solid var(--glass-border); border-radius: var(--r-lg);
+      backdrop-filter: blur(16px); overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px;
+    }
+    .why-card-big .big-emoji { font-size: 100px; animation: float 5.5s ease-in-out infinite; }
+    .why-card-big .big-label { font-family: var(--serif); font-size: 22px; color: var(--cream); }
+    .why-card-big .big-sub   { font-size: 12.5px; color: var(--text-dim); text-align: center; max-width: 200px; }
+
+    .why-card-sm {
+      position: absolute; background: rgba(8,18,11,.92);
+      border: 1px solid var(--glass-border); border-radius: 14px;
+      padding: 14px 18px; backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .why-sm-1 { bottom: 0; right: 0; animation: floatSlow 6s ease-in-out infinite; }
+    .why-sm-2 { top: 30px; right: 10px; animation: floatSlow 7s ease-in-out infinite .8s; }
+    .why-sm-icon { font-size: 22px; margin-bottom: 6px; }
+    .why-sm-val  { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--honey); }
+    .why-sm-lbl  { font-size: 11px; color: var(--text-dim); }
+
+    .why-points { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
+    .why-point {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; border-radius: 14px;
+      background: rgba(13,32,22,.5); border: 1px solid rgba(106,170,120,.1);
+      transition: all .25s;
+    }
+    .why-point:hover {
+      background: rgba(26,61,43,.4); border-color: rgba(106,170,120,.22);
+      transform: translateX(4px);
+    }
+    .why-icon {
+      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(74,124,89,.25), rgba(106,170,120,.15));
+      border: 1px solid rgba(106,170,120,.2);
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .why-point-title { font-size: 15px; font-weight: 600; color: var(--cream); margin-bottom: 5px; }
+    .why-point-desc  { font-size: 13px; line-height: 1.7; color: var(--text-dim); }
+
+    /* ═══════════════════════════════════════════════════════════
+       ⑥ PROCESS SECTION
+    ═══════════════════════════════════════════════════════════ */
+    #process {
+      background: #061209; position: relative; overflow: hidden;
+    }
+    .process-header { text-align: center; margin-bottom: 64px; }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      position: relative;
+    }
+    .process-steps::before {
+      content:''; position:absolute; top: 44px; left: 14%; right: 14%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-border), var(--glass-border), transparent);
+    }
+    .step-card {
+      text-align: center; padding: 32px 20px;
+      background: rgba(13,32,22,.6); border: 1px solid rgba(106,170,120,.1);
+      border-radius: var(--r-lg); transition: all .3s;
+      position: relative;
+    }
+    .step-card:hover {
+      background: rgba(26,61,43,.4); border-color: rgba(106,170,120,.25);
+      transform: translateY(-6px);
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; font-family: var(--serif);
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #0d1a08; box-shadow: 0 8px 28px rgba(212,164,60,.3);
+    }
+    .step-emoji { font-size: 36px; margin-bottom: 16px; display: block; }
+    .step-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--cream); margin-bottom: 10px; }
+    .step-desc  { font-size: 13px; line-height: 1.7; color: var(--text-dim); }
+
+    /* ═══════════════════════════════════════════════════════════
+       ⑦ TESTIMONIALS
+    ═══════════════════════════════════════════════════════════ */
+    #reviews {
+      background: linear-gradient(180deg, #0a180f 0%, #061209 100%);
+      position: relative; overflow: hidden;
+    }
+    .reviews-header { text-align: center; margin-bottom: 56px; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .review-card {
+      background: linear-gradient(145deg, rgba(13,32,22,.8), rgba(18,44,28,.7));
+      border: 1px solid rgba(106,170,120,.12);
+      border-radius: var(--r-lg); padding: 28px;
+      transition: all .3s; position: relative; overflow: hidden;
+    }
+    .review-card::before {
+      content:'"'; position:absolute; top:-10px; right:20px;
+      font-family: var(--serif); font-size: 100px; color: rgba(106,170,120,.06);
+      line-height:1; pointer-events:none;
+    }
+    .review-card:hover {
+      transform: translateY(-6px); border-color: rgba(106,170,120,.28);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    }
+    .rv-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 14px; }
+    .rv-text  { font-size: 14.5px; line-height: 1.78; color: var(--text-mid); margin-bottom: 22px; font-style: italic; }
+    .rv-footer { display: flex; align-items: center; gap: 12px; }
+    .rv-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--forest-mid), var(--sage));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 700; color: var(--cream);
+      border: 2px solid var(--glass-border); flex-shrink: 0;
+    }
+    .rv-name { font-size: 14px; font-weight: 600; color: var(--cream); }
+    .rv-loc  { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+    .rv-badge {
+      margin-left: auto; padding: 3px 10px; border-radius: 99px;
+      font-size: 10px; font-weight: 700; letter-spacing: .5px;
+      background: rgba(106,170,120,.15); color: var(--mint);
+      border: 1px solid rgba(106,170,120,.2);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ⑧ SUSTAINABILITY BANNER
+    ═══════════════════════════════════════════════════════════ */
+    #eco {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1a3d2b 0%, #0d2016 40%, #1a3220 100%);
+    }
+    #eco::before {
+      content:''; position:absolute; inset:0;
+      background: radial-gradient(ellipse 70% 120% at 80% 50%, rgba(191,122,51,.12) 0%, transparent 60%);
+    }
+    .eco-inner {
+      position: relative; z-index:1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      padding: 90px 0;
+    }
+    .eco-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .eco-stat {
+      background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r-lg); padding: 24px; text-align: center;
+    }
+    .eco-stat .icon { font-size: 32px; margin-bottom: 10px; display: block; }
+    .eco-stat .val  { font-family: var(--serif); font-size: 30px; font-weight: 800; color: var(--honey); display: block; }
+    .eco-stat .lbl  { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 4px; display: block; }
+    .eco-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .eco-badge {
+      padding: 7px 16px; border-radius: 99px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.7);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ⑨ NEWSLETTER
+    ═══════════════════════════════════════════════════════════ */
+    #newsletter {
+      background: #061209;
+    }
+    .nl-box {
+      background: linear-gradient(135deg, rgba(26,61,43,.5) 0%, rgba(13,32,22,.8) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-xl); padding: 64px; text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,.4);
+    }
+    .nl-box::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(106,170,120,.4), rgba(212,164,60,.3), transparent);
+    }
+    .nl-box::after {
+      content:'🌿'; position:absolute; right:-20px; bottom:-20px;
+      font-size:180px; opacity:.04; line-height:1;
+    }
+    .nl-title  { font-family: var(--serif); font-size: clamp(28px,4vw,44px); font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+    .nl-sub    { font-size: 15px; color: var(--text-dim); margin-bottom: 36px; }
+    .nl-form   { display: flex; gap: 12px; max-width: 460px; margin: 0 auto 22px; }
+    .nl-input  {
+      flex: 1; background: rgba(255,255,255,.06); border: 1.5px solid var(--glass-border);
+      border-radius: 12px; padding: 14px 18px; font-size: 14px; color: var(--text-light);
+      transition: border-color .2s;
+    }
+    .nl-input:focus { outline:none; border-color: var(--sage); background: rgba(255,255,255,.09); }
+    .nl-input::placeholder { color: var(--text-dim); }
+    .nl-perks { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .nl-perk  { font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+    .nl-perk .check { color: var(--leaf); }
+
+    /* ═══════════════════════════════════════════════════════════
+       ⑩ FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    #footer {
+      background: var(--forest-deep);
+      border-top: 1px solid rgba(106,170,120,.1);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      padding: 72px 0 56px;
+    }
+    .footer-brand .logo {
+      font-family: var(--serif); font-size: 28px; font-weight: 800;
+      color: var(--cream); letter-spacing: 1.5px; margin-bottom: 4px;
+    }
+    .footer-brand .tagline { font-size: 10px; letter-spacing: 3px; color: var(--honey); font-style: italic; margin-bottom: 18px; }
+    .footer-brand p { font-size: 13.5px; line-height: 1.8; color: var(--text-dim); max-width: 280px; margin-bottom: 24px; }
+    .socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+      transition: all .2s; cursor: pointer;
+    }
+    .social-btn:hover { background: rgba(106,170,120,.15); border-color: rgba(106,170,120,.3); transform: translateY(-2px); }
+
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-col ul li a {
+      font-size: 13.5px; color: var(--text-dim); transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 12.5px; color: var(--text-dim); }
+    .footer-certs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cert-badge {
+      padding: 4px 12px; border-radius: 99px; font-size: 10.5px; font-weight: 600;
+      background: rgba(106,170,120,.1); border: 1px solid rgba(106,170,120,.2);
+      color: var(--mint);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SCROLL ANIMATIONS
+    ═══════════════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s cubic-bezier(.22,.9,.42,1), transform .7s cubic-bezier(.22,.9,.42,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ═══════════════════════════════════════════════════════════
+       FLOATING CART PILL
+    ═══════════════════════════════════════════════════════════ */
+    #cart-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 500;
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #0d1a08; border: none; border-radius: 99px;
+      padding: 14px 22px; font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 8px 32px rgba(212,164,60,.4);
+      cursor: pointer; transition: all .25s;
+      opacity: 0; pointer-events: none; transform: translateY(12px);
+    }
+    #cart-float.show { opacity:1; pointer-events:all; transform: translateY(0); }
+    #cart-float:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(212,164,60,.55); }
+    #cart-float .cf-count {
+      background: rgba(0,0,0,.2); border-radius: 99px;
+      padding: 2px 9px; font-size: 13px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-grid-layout  { grid-template-columns: 1fr; }
+      .hero-showcase     { display: none; }
+      .why-grid          { grid-template-columns: 1fr; }
+      .why-image-stack   { display: none; }
+      .footer-top        { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .eco-inner         { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+      .nav-links         { display: none; }
+      .hamburger         { display: flex; }
+      .section           { padding: 72px 0; }
+      .products-grid     { grid-template-columns: 1fr 1fr; }
+      .reviews-grid      { grid-template-columns: 1fr; }
+      .process-steps     { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .eco-stats         { grid-template-columns: 1fr 1fr; }
+      .nl-form           { flex-direction: column; }
+      .footer-top        { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 40px; }
+      .footer-bottom     { flex-direction: column; text-align: center; }
+      .hero-trust        { gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .container         { padding: 0 18px; }
+      .products-grid     { grid-template-columns: 1fr; }
+      .process-steps     { grid-template-columns: 1fr; }
+      .eco-stats         { grid-template-columns: 1fr; }
+      .nl-box            { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       NAVIGATION
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <span class="name">Ahamla</span>
+        <span class="tagline">Pure Nature</span>
+      </a>
+
+      <!-- Links -->
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#why">Why Ahamla</a>
+        <a href="#process">Our Process</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#eco">Mission</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <button class="btn btn-glass btn-sm" onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})">
+          Get 15% Off
+        </button>
+        <button class="cart-btn" id="navCartBtn" title="Cart">
+          🛒
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" onclick="closeMob()">Products</a>
+    <a href="#why"      onclick="closeMob()">Why Ahamla</a>
+    <a href="#process"  onclick="closeMob()">Our Process</a>
+    <a href="#reviews"  onclick="closeMob()">Reviews</a>
+    <a href="#eco"      onclick="closeMob()">Mission</a>
+    <div class="mob-actions">
+      <button class="btn btn-gold" style="width:100%" onclick="closeMob();document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    </div>
+  </div>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       HERO
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="hero">
+    <!-- Background layers -->
+    <div class="hero-bg">
+      <div class="layer-base"></div>
+      <div class="layer-accent"></div>
+      <div class="layer-noise"></div>
+    </div>
+
+    <!-- Grid overlay -->
+    <div class="hero-grid"></div>
+
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Botanical rings -->
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+
+    <!-- Floating leaf particles -->
+    <div class="leaf-p" style="--x:8%; --sz:18px; --dur:16s; --delay:0s">🌿</div>
+    <div class="leaf-p" style="--x:18%; --sz:14px; --dur:20s; --delay:-5s">🍃</div>
+    <div class="leaf-p" style="--x:75%; --sz:22px; --dur:18s; --delay:-3s">🫐</div>
+    <div class="leaf-p" style="--x:88%; --sz:16px; --dur:14s; --delay:-8s">🌿</div>
+    <div class="leaf-p" style="--x:55%; --sz:12px; --dur:22s; --delay:-11s">🍃</div>
+    <div class="leaf-p" style="--x:32%; --sz:20px; --dur:17s; --delay:-2s">🌱</div>
+
+    <div class="container hero-content">
+      <div class="hero-grid-layout">
+        <!-- Left: Text -->
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            100% Organic · Cold-Processed · Lab Tested
+          </div>
+
+          <h1 class="hero-h1">
+            Harness the
+            <span class="line-gold">Ancient Power</span>
+            <span class="line-outline">of Superfoods</span>
+          </h1>
+
+          <p class="hero-desc">
+            Two of nature's most potent superfoods — Amla & Moringa — cold-processed and stone-ground on certified organic farms to preserve every nutrient. Pure. Potent. Proven.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-gold btn-lg" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+              Shop Now &rarr;
+            </button>
+            <button class="btn btn-glass btn-lg" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">
+              Our Story
+            </button>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="val">50K+</span>
+              <span class="lbl">Happy Customers</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="val">2,400+</span>
+              <span class="lbl">5-Star Reviews</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="val">4+</span>
+              <span class="lbl">Years Trusted</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Product Showcase -->
+        <div class="hero-showcase">
+          <!-- Floating tag — rating -->
+          <div class="float-tag float-tag-1">
+            <span class="ft-label">Customer Rating</span>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+              <span class="stars">★★★★★</span>
+              <span class="ft-val">4.9</span>
+            </div>
+          </div>
+
+          <!-- Floating tag — orders -->
+          <div class="float-tag float-tag-2">
+            <span class="ft-label">Orders this week</span>
+            <span class="ft-val">1,247 🚀</span>
+          </div>
+
+          <div class="showcase-card">
+            <span class="showcase-emoji">🌿</span>
+            <div class="showcase-name">Amla + Moringa Combo</div>
+            <div class="showcase-sub">THE WELLNESS POWER DUO</div>
+
+            <div class="showcase-benefits">
+              <div class="benefit-row">
+                <span class="icon">💪</span>
+                <span>92 Nutrients &amp; 46 Antioxidants</span>
+                <span class="check">✓</span>
+              </div>
+              <div class="benefit-row">
+                <span class="icon">🔬</span>
+                <span>Lab Tested Every Batch</span>
+                <span class="check">✓</span>
+              </div>
+              <div class="benefit-row">
+                <span class="icon">🌱</span>
+                <span>Zero Additives &amp; Fillers</span>
+                <span class="check">✓</span>
+              </div>
+              <div class="benefit-row">
+                <span class="icon">🚚</span>
+                <span>Free Shipping Over ₹499</span>
+                <span class="check">✓</span>
+              </div>
+            </div>
+
+            <div class="showcase-price-row">
+              <div class="showcase-price">
+                <sup>₹</sup>1,099
+              </div>
+              <button class="btn btn-gold" onclick="addToCart('Amla + Moringa Combo', 1099)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.45;animation:fadeUp 1s 1s both">
+      <span style="font-size:11px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase">Scroll</span>
+      <div style="width:1px;height:36px;background:linear-gradient(to bottom,var(--sage),transparent)"></div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       MARQUEE STRIP
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <div id="strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- First set -->
+      <div class="marquee-item"><span class="mi-icon">🌿</span> <strong>100% Organic Certified</strong></div>
+      <div class="marquee-item"><span class="mi-icon">🔬</span> NABL Lab Tested Every Batch</div>
+      <div class="marquee-item"><span class="mi-icon">🚚</span> Free Shipping Above <strong>₹499</strong></div>
+      <div class="marquee-item"><span class="mi-icon">♻️</span> Eco-Friendly Packaging</div>
+      <div class="marquee-item"><span class="mi-icon">🌱</span> Zero Additives · Zero Fillers</div>
+      <div class="marquee-item"><span class="mi-icon">💊</span> GMP Certified Facility</div>
+      <div class="marquee-item"><span class="mi-icon">⭐</span> <strong>50,000+</strong> Happy Customers</div>
+      <div class="marquee-item"><span class="mi-icon">🇮🇳</span> Made in India · Crafted with Pride</div>
+      <!-- Duplicated for seamless loop -->
+      <div class="marquee-item"><span class="mi-icon">🌿</span> <strong>100% Organic Certified</strong></div>
+      <div class="marquee-item"><span class="mi-icon">🔬</span> NABL Lab Tested Every Batch</div>
+      <div class="marquee-item"><span class="mi-icon">🚚</span> Free Shipping Above <strong>₹499</strong></div>
+      <div class="marquee-item"><span class="mi-icon">♻️</span> Eco-Friendly Packaging</div>
+      <div class="marquee-item"><span class="mi-icon">🌱</span> Zero Additives · Zero Fillers</div>
+      <div class="marquee-item"><span class="mi-icon">💊</span> GMP Certified Facility</div>
+      <div class="marquee-item"><span class="mi-icon">⭐</span> <strong>50,000+</strong> Happy Customers</div>
+      <div class="marquee-item"><span class="mi-icon">🇮🇳</span> Made in India · Crafted with Pride</div>
+    </div>
+  </div>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       PRODUCTS
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="products" class="section">
+    <div class="container">
+      <div class="products-header reveal">
+        <div class="section-label">Our Collection</div>
+        <h2 class="section-title">
+          Nature's Finest,<br><em class="em">Crafted for You</em>
+        </h2>
+        <div class="gold-line center"></div>
+        <p style="color:var(--text-dim);font-size:15px;max-width:480px;margin:0 auto;line-height:1.8">
+          Every product is sourced from organic farms, cold-processed to retain maximum nutrients, and third-party lab tested for purity.
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card reveal reveal-delay-1">
+          <div class="pc-image" style="--gradient:linear-gradient(135deg,rgba(26,61,43,.6),rgba(45,90,61,.4))">
+            <span class="pc-emoji">🫐</span>
+            <span class="pc-tag best">Bestseller</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-sub">Wild-Harvested Indian Gooseberry</div>
+            <div class="pc-name">Amla Powder</div>
+            <div class="pc-stars">
+              <span class="stars">★★★★★</span>
+              <span class="count">(342 reviews)</span>
+            </div>
+            <div class="pc-sizes">
+              <button class="size-btn active" onclick="selectSize(this, 299)">100g</button>
+              <button class="size-btn" onclick="selectSize(this, 649)">250g</button>
+              <button class="size-btn" onclick="selectSize(this, 1149)">500g</button>
+            </div>
+            <div class="pc-footer">
+              <span class="pc-price" id="price-1">₹299</span>
+              <button class="pc-add" onclick="addToCart('Amla Powder', 299)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card reveal reveal-delay-2">
+          <div class="pc-image" style="--gradient:linear-gradient(135deg,rgba(13,32,22,.6),rgba(26,61,43,.4))">
+            <span class="pc-emoji">🌿</span>
+            <span class="pc-tag super">Superfood</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-sub">Drumstick Leaf Superfood</div>
+            <div class="pc-name">Moringa Powder</div>
+            <div class="pc-stars">
+              <span class="stars">★★★★★</span>
+              <span class="count">(295 reviews)</span>
+            </div>
+            <div class="pc-sizes">
+              <button class="size-btn active" onclick="selectSize(this, 249)">100g</button>
+              <button class="size-btn" onclick="selectSize(this, 549)">250g</button>
+              <button class="size-btn" onclick="selectSize(this, 999)">500g</button>
+            </div>
+            <div class="pc-footer">
+              <span class="pc-price" id="price-2">₹249</span>
+              <button class="pc-add" onclick="addToCart('Moringa Powder', 249)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card reveal reveal-delay-3">
+          <div class="pc-image" style="--gradient:linear-gradient(135deg,rgba(80,50,20,.5),rgba(120,80,30,.3))">
+            <span class="pc-emoji">🌾</span>
+            <span class="pc-tag pop">Most Popular</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-sub">The Wellness Power Duo</div>
+            <div class="pc-name">Amla + Moringa Combo</div>
+            <div class="pc-stars">
+              <span class="stars">★★★★★</span>
+              <span class="count">(197 reviews)</span>
+            </div>
+            <div class="pc-sizes">
+              <button class="size-btn active" onclick="selectSize(this, 1099)">250g each</button>
+              <button class="size-btn" onclick="selectSize(this, 1999)">500g each</button>
+            </div>
+            <div class="pc-footer">
+              <span class="pc-price" id="price-3">₹1,099</span>
+              <button class="pc-add" onclick="addToCart('Amla + Moringa Combo', 1099)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card reveal reveal-delay-4">
+          <div class="pc-image" style="--gradient:linear-gradient(135deg,rgba(26,61,43,.5),rgba(74,124,89,.3))">
+            <span class="pc-emoji">💊</span>
+            <span class="pc-tag new">New</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-sub">Standardised Extract · 500mg</div>
+            <div class="pc-name">Amla Capsules</div>
+            <div class="pc-stars">
+              <span class="stars">★★★★★</span>
+              <span class="count">(264 reviews)</span>
+            </div>
+            <div class="pc-sizes">
+              <button class="size-btn active" onclick="selectSize(this, 449)">60 Caps</button>
+              <button class="size-btn" onclick="selectSize(this, 849)">120 Caps</button>
+            </div>
+            <div class="pc-footer">
+              <span class="pc-price" id="price-4">₹449</span>
+              <button class="pc-add" onclick="addToCart('Amla Capsules', 449)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div style="text-align:center;margin-top:52px" class="reveal">
+        <p style="font-size:14px;color:var(--text-dim);margin-bottom:16px">🚚 Free shipping on all orders above ₹499 &nbsp;·&nbsp; 🔄 Easy 30-day returns</p>
+        <button class="btn btn-glass" onclick="document.getElementById('products').scrollIntoView()">
+          View All Products
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       WHY AHAMLA
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="why" class="section">
+    <div class="container">
+      <div class="why-grid">
+        <!-- Left: Visual -->
+        <div class="why-left reveal">
+          <div class="why-image-stack">
+            <div class="why-card-big">
+              <span class="big-emoji">🌱</span>
+              <span class="big-label">Farm to Shelf</span>
+              <span class="big-sub">From certified organic farms directly to your doorstep</span>
+            </div>
+
+            <div class="why-card-sm why-sm-1">
+              <div class="why-sm-icon">🔬</div>
+              <div class="why-sm-val">NABL</div>
+              <div class="why-sm-lbl">Lab Certified</div>
+            </div>
+
+            <div class="why-card-sm why-sm-2">
+              <div class="why-sm-icon">⭐</div>
+              <div class="why-sm-val">4.9/5</div>
+              <div class="why-sm-lbl">Customer Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Points -->
+        <div class="reveal reveal-delay-2">
+          <div class="section-label">Why Choose Us</div>
+          <h2 class="section-title">
+            Purity You Can<br><em class="em">Trust, Always</em>
+          </h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--text-dim);font-size:15px;line-height:1.8;margin-bottom:32px">
+            We believe nature already has the answer. Our job is simply to preserve it — no shortcuts, no compromises.
+          </p>
+
+          <div class="why-points">
+            <div class="why-point">
+              <div class="why-icon">🌿</div>
+              <div>
+                <div class="why-point-title">Certified Organic Sourcing</div>
+                <div class="why-point-desc">Every ingredient is sourced from FSSAI-certified organic farms in Rajasthan and Tamil Nadu, where no synthetic pesticides or fertilizers are used.</div>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="why-icon">❄️</div>
+              <div>
+                <div class="why-point-title">Cold-Processed to Preserve Nutrients</div>
+                <div class="why-point-desc">Our proprietary low-heat stone-grinding process keeps temperature below 42°C, retaining up to 95% of natural enzymes, vitamins, and antioxidants.</div>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="why-icon">🔬</div>
+              <div>
+                <div class="why-point-title">Third-Party Lab Tested</div>
+                <div class="why-point-desc">Every batch is independently tested at NABL-accredited labs for heavy metals, microbials, and nutrient potency. Certificates available on request.</div>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="why-icon">♻️</div>
+              <div>
+                <div class="why-point-title">Sustainable &amp; Eco-Friendly</div>
+                <div class="why-point-desc">Biodegradable packaging, carbon-neutral shipping, and direct farmer partnerships that ensure fair wages and sustainable land practices.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       PROCESS
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="process" class="section">
+    <div class="container">
+      <div class="process-header reveal">
+        <div class="section-label">How We Do It</div>
+        <h2 class="section-title">
+          From Farm to<br><em class="em">Your Table</em>
+        </h2>
+        <div class="gold-line center"></div>
+        <p style="color:var(--text-dim);font-size:15px;max-width:440px;margin:0 auto;line-height:1.8">
+          A meticulous 4-step process that we never rush, because your health deserves nothing less.
+        </p>
+      </div>
+
+      <div class="process-steps">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-num">01</div>
+          <span class="step-emoji">🌱</span>
+          <div class="step-title">Organic Farming</div>
+          <div class="step-desc">Handpicked from 30-year-old trees on certified organic farms at 900m altitude — zero pesticides, zero GMO.</div>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-num">02</div>
+          <span class="step-emoji">☀️</span>
+          <div class="step-title">Sun Drying</div>
+          <div class="step-desc">Naturally shade-dried below 42°C to lock in all enzymes, vitamins, and bioactive compounds at peak potency.</div>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-num">03</div>
+          <span class="step-emoji">⚙️</span>
+          <div class="step-title">Cold Stone-Grinding</div>
+          <div class="step-desc">Traditional granite stone mills grind the dried fruit into silky fine powder without heat or friction degradation.</div>
+        </div>
+        <div class="step-card reveal reveal-delay-4">
+          <div class="step-num">04</div>
+          <span class="step-emoji">🔬</span>
+          <div class="step-title">Lab Testing &amp; QC</div>
+          <div class="step-desc">Every batch sent to NABL-certified independent labs. Passed = shipped. Failed = discarded. No exceptions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       REVIEWS
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <div class="section-label">Customer Love</div>
+        <h2 class="section-title">
+          2,400+ Stories of<br><em class="em">Real Transformation</em>
+        </h2>
+        <div class="gold-line center"></div>
+        <!-- Overall rating bar -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px">
+          <span style="font-size:38px;font-family:var(--serif);font-weight:800;color:var(--honey)">4.9</span>
+          <div>
+            <div style="color:var(--gold);font-size:22px;letter-spacing:3px">★★★★★</div>
+            <div style="font-size:12px;color:var(--text-dim);margin-top:3px">Based on 2,400+ verified reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card reveal reveal-delay-1">
+          <div class="rv-stars">★★★★★</div>
+          <p class="rv-text">"I've been using Ahamla's Amla powder for 4 months and the difference in my hair is unbelievable. Thick, shiny, and barely any hairfall. Will never switch to anything else!"</p>
+          <div class="rv-footer">
+            <div class="rv-avatar">P</div>
+            <div>
+              <div class="rv-name">Priya Sharma</div>
+              <div class="rv-loc">Mumbai · Verified Purchase</div>
+            </div>
+            <span class="rv-badge">Hair Care</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card reveal reveal-delay-2">
+          <div class="rv-stars">★★★★★</div>
+          <p class="rv-text">"As a nutritionist, I've tried every Moringa brand on the market. Ahamla's colour, aroma, and lab reports are in a league of their own. This is the real deal — I now recommend it to all my clients."</p>
+          <div class="rv-footer">
+            <div class="rv-avatar">A</div>
+            <div>
+              <div class="rv-name">Dr. Ananya Menon</div>
+              <div class="rv-loc">Bangalore · Nutritionist</div>
+            </div>
+            <span class="rv-badge">Professional</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card reveal reveal-delay-3">
+          <div class="rv-stars">★★★★★</div>
+          <p class="rv-text">"Ordered the Combo pack for my whole family. The packaging is premium, the product is genuine, and customer service is excellent. My 65-year-old mother says she feels more energetic already!"</p>
+          <div class="rv-footer">
+            <div class="rv-avatar">R</div>
+            <div>
+              <div class="rv-name">Rahul Nair</div>
+              <div class="rv-loc">Kochi · Verified Purchase</div>
+            </div>
+            <span class="rv-badge">Family Pack</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review CTA -->
+      <div style="text-align:center;margin-top:44px" class="reveal">
+        <button class="btn btn-glass">Read All 2,400+ Reviews</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       SUSTAINABILITY BANNER
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="eco">
+    <div class="container">
+      <div class="eco-inner">
+        <!-- Left: Stats -->
+        <div class="eco-stats reveal">
+          <div class="eco-stat">
+            <span class="icon">🌱</span>
+            <span class="val">200+</span>
+            <span class="lbl">Farmer Families Supported</span>
+          </div>
+          <div class="eco-stat">
+            <span class="icon">♻️</span>
+            <span class="val">100%</span>
+            <span class="lbl">Biodegradable Packaging</span>
+          </div>
+          <div class="eco-stat">
+            <span class="icon">🌍</span>
+            <span class="val">Zero</span>
+            <span class="lbl">Carbon Footprint Shipping</span>
+          </div>
+          <div class="eco-stat">
+            <span class="icon">💧</span>
+            <span class="val">40%</span>
+            <span class="lbl">Less Water vs Conventional</span>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div class="reveal reveal-delay-2">
+          <div class="section-label" style="color:var(--honey)">Our Mission</div>
+          <h2 class="section-title" style="color:#fff">
+            Good for You.<br><em class="em">Good for the Earth.</em>
+          </h2>
+          <div class="gold-line"></div>
+          <p style="color:rgba(255,255,255,.6);font-size:15px;line-height:1.85;margin-bottom:28px">
+            Ahamla was founded on a simple belief: that the most powerful medicines grow in the earth. We partner directly with 200+ smallholder farming families across India, ensuring fair wages, chemical-free farming, and regenerative agricultural practices.
+          </p>
+          <p style="color:rgba(255,255,255,.5);font-size:14px;line-height:1.8;margin-bottom:28px">
+            For every order placed, we plant one tree through our partnership with the Grow-Trees Foundation. To date, we have planted over 85,000 trees across reforestation zones in Gujarat and Uttarakhand.
+          </p>
+          <div class="eco-badges">
+            <span class="eco-badge">🌿 FSSAI Certified</span>
+            <span class="eco-badge">🔬 NABL Lab Tested</span>
+            <span class="eco-badge">♻️ Eco-Packaged</span>
+            <span class="eco-badge">🌳 Tree Planting Partner</span>
+            <span class="eco-badge">🇮🇳 Made in India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       NEWSLETTER
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="newsletter" class="section-sm">
+    <div class="container">
+      <div class="nl-box reveal">
+        <div class="tag-pill" style="margin:0 auto 20px;width:fit-content">
+          <span class="dot"></span>
+          Exclusive Members Offer
+        </div>
+        <h2 class="nl-title">Get 15% Off Your First Order</h2>
+        <p class="nl-sub">Join 50,000+ wellness enthusiasts. Weekly tips, recipes, and exclusive offers — no spam, ever.</p>
+        <form class="nl-form" onsubmit="handleSubscribe(event)">
+          <input class="nl-input" type="email" placeholder="your@email.com" required id="nlEmail" />
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+        <div class="nl-perks">
+          <span class="nl-perk"><span class="check">✓</span> 15% off coupon instantly</span>
+          <span class="nl-perk"><span class="check">✓</span> Weekly wellness tips</span>
+          <span class="nl-perk"><span class="check">✓</span> Unsubscribe anytime</span>
+        </div>
+        <div id="nlSuccess" style="display:none;margin-top:18px;padding:14px 20px;background:rgba(106,170,120,.15);border:1px solid rgba(106,170,120,.3);border-radius:12px;color:var(--mint);font-size:14px">
+          🎉 Welcome to the family! Your 15% off code is on its way to your inbox.
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+       FOOTER
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="logo">Ahamla</div>
+          <div class="tagline">Pure Nature</div>
+          <p>Premium Amla &amp; Moringa superfoods from certified organic farms. Cold-processed. Lab tested. Loved by 50,000+ customers across India.</p>
+          <div class="socials">
+            <button class="social-btn" title="Instagram">📸</button>
+            <button class="social-btn" title="Facebook">📘</button>
+            <button class="social-btn" title="YouTube">▶️</button>
+            <button class="social-btn" title="WhatsApp">💬</button>
+          </div>
+        </div>
+
+        <!-- Shop -->
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#products">Amla Powder</a></li>
+            <li><a href="#products">Moringa Powder</a></li>
+            <li><a href="#products">Wellness Combo</a></li>
+            <li><a href="#products">Amla Capsules</a></li>
+            <li><a href="#products">Gift Sets</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#why">Our Story</a></li>
+            <li><a href="#process">How We Make It</a></li>
+            <li><a href="#eco">Sustainability</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Track Your Order</a></li>
+            <li><a href="#">Returns &amp; Refunds</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Ahamla Natural Foods Pvt. Ltd. All rights reserved. | CIN: U15400MH2021PTC123456</p>
+        <div class="footer-certs">
+          <span class="cert-badge">FSSAI Licensed</span>
+          <span class="cert-badge">GMP Certified</span>
+          <span class="cert-badge">Organic India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Floating Cart Pill -->
+  <button id="cart-float" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    🛒 Cart <span class="cf-count" id="cfCount">0</span>
+  </button>
+
+  <!-- Toast container -->
+  <div id="toastContainer" style="position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none"></div>
+
+
+  <script>
+    /* ── Navigation scroll effect ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── Mobile menu ── */
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      mob.classList.toggle('open');
+    });
+    function closeMob() {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+    }
+
+    /* ── Size selector ── */
+    function selectSize(btn, price) {
+      const parent = btn.closest('.pc-sizes');
+      parent.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const priceEl = btn.closest('.product-card').querySelector('.pc-price');
+      if (priceEl) priceEl.textContent = '₹' + price.toLocaleString('en-IN');
+      // Update add to cart
+      const addBtn = btn.closest('.product-card').querySelector('.pc-add');
+      const name   = btn.closest('.product-card').querySelector('.pc-name').textContent;
+      addBtn.onclick = () => addToCart(name, price);
+    }
+
+    /* ── Cart state ── */
+    let cartCount = 0;
+    function addToCart(name, price) {
+      cartCount++;
+      updateCartUI();
+      showToast(`Added to cart`, `${name} — ₹${price.toLocaleString('en-IN')}`, '🛒');
+    }
+    function updateCartUI() {
+      const badge  = document.getElementById('cartBadge');
+      const cfCount = document.getElementById('cfCount');
+      const floatBtn = document.getElementById('cart-float');
+      badge.textContent = cartCount;
+      badge.style.display = cartCount > 0 ? 'flex' : 'none';
+      cfCount.textContent = cartCount;
+      floatBtn.classList.toggle('show', cartCount > 0);
+    }
+
+    /* ── Toast ── */
+    function showToast(title, body, icon = '🌿') {
+      const toast = document.createElement('div');
+      toast.style.cssText = `
+        background:rgba(13,32,22,.95);border:1px solid rgba(106,170,120,.3);
+        border-radius:14px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;
+        pointer-events:all;cursor:pointer;backdrop-filter:blur(16px);
+        box-shadow:0 8px 32px rgba(0,0,0,.4);min-width:280px;max-width:340px;
+        animation:slideToast .32s cubic-bezier(.22,.9,.42,1) both;
+      `;
+      toast.innerHTML = `
+        <span style="font-size:22px;flex-shrink:0">${icon}</span>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600;color:#e8f5eb;margin-bottom:3px">${title}</div>
+          <div style="font-size:12px;color:#7aaa82">${body}</div>
+        </div>
+        <span style="color:#4a6a52;font-size:18px;line-height:1;cursor:pointer" onclick="this.parentNode.remove()">×</span>
+      `;
+      const container = document.getElementById('toastContainer');
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity='0'; toast.style.transform='translateX(110%)'; toast.style.transition='all .28s ease'; setTimeout(() => toast.remove(), 300); }, 4000);
+    }
+
+    /* ── Newsletter ── */
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const el = document.getElementById('nlEmail');
+      document.getElementById('nlSuccess').style.display = 'block';
+      el.value = '';
+      showToast('You\'re in! 🎉', 'Check your email for your 15% off code', '🌿');
+    }
+
+    /* ── Intersection Observer for reveal animations ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ── Add toast slide animation ── */
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideToast {
+        from { opacity:0; transform:translateX(100%); }
+        to   { opacity:1; transform:translateX(0); }
+      }
+      @keyframes popIn {
+        0%   { transform:scale(.5); opacity:0; }
+        70%  { transform:scale(1.2); }
+        100% { transform:scale(1); opacity:1; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
